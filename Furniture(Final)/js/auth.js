@@ -44,15 +44,15 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
       // TÌNH TRẠNG: CHƯA ĐĂNG NHẬP
       accountText.innerText = "Tài khoản";
-      accountBtn.href = "login.html"; // Giữ nguyên link dẫn sang trang login
+      accountBtn.href = "page/login.html"; // Giữ nguyên link dẫn sang trang login
 
       if (accountContainer) {
         accountContainer.classList.remove("is-logged"); // Tắt trạng thái đăng nhập
       }
 
       accountDropdownMenu.innerHTML = `
-          <a href="login.html">Đăng nhập</a>
-          <a href="register.html">Đăng ký tài khoản</a>
+          <a href="page/login.html">Đăng nhập</a>
+          <a href="page/register.html">Đăng ký tài khoản</a>
       `;
       accountDropdownMenu.style.display = "";
     }
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const data = await response.json();
         if (response.ok) {
           alert(data.message);
-          window.location.href = "login.html";
+          window.location.href = "page/login.html";
         } else {
           alert(data.message);
         }
@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
           localStorage.setItem("currentUser", JSON.stringify(data.user));
 
           // 🌟 ĐÃ ĐỒNG BỘ: Đăng nhập xong quay trở lại chuẩn trang chủ home.html
-          window.location.href = "home.html";
+          window.location.href = "../index.html";
         } else {
           alert(data.message);
         }
